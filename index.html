@@ -65,6 +65,9 @@ button[aria-pressed=false]{color:var(--dim);border-color:var(--line)}nav button:
 .still #live *,svg.still *{animation:none!important}
 @media(prefers-reduced-motion:reduce){#live *{animation:none!important}#ripple{display:none}}
 .gym{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 28px}.gym li{display:grid;grid-template-columns:auto 1fr auto;gap:0 11px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}.gym i{font-style:normal;font-size:var(--xs);line-height:18px;width:20px;text-align:center;border-radius:4px;background:var(--hot);color:#000}.gym b{overflow-wrap:anywhere}.gym small{grid-column:2/-1}
+#settabs{margin-top:44px}#sets{margin-top:28px}#settabs+#sets{margin-top:11px}.row span small{display:block;font-size:var(--xs);line-height:14px;margin-top:2px}.row{padding:6px 0}
+@media(min-width:700px){#sets .rows{grid-template-columns:1fr 1fr}}@media(min-width:700px) and (max-width:1100px){#sets .rows{gap:0 28px}#sets .row{grid-template-columns:1fr auto 122px}}
+.set{border-top:1px solid var(--ink)}.set:last-child{border-bottom:1px solid var(--ink)}.set summary{display:flex;gap:11px;align-items:center;min-height:56px;list-style:none}.set summary::-webkit-details-marker{display:none}.set summary b{flex:1}.set summary:after{content:"+";width:14px;text-align:right}.set[open] summary:after{content:"-"}.set[open] summary b{flex:none;background:var(--ink);color:#000;border-radius:4px;padding:0 8px}.set[open] summary span{flex:1;text-align:right}.set .row:last-child{border-bottom:0}
 nav.stuck{background:#000;box-shadow:0 0 0 100vmax #000;clip-path:inset(0 -100vmax)}option,optgroup{background:#000}
 #behind{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
 :root{--sz:0.87;--cv:0.16;--bu:0.14;--gb:4.5px;--go:0.19;--gh:0.46;--gs:17px;--gu:0.49;--gn:0.05;--gc:1.6;--gl:0.9;--red:#ff2e4d;--beat:1s}
@@ -204,7 +207,7 @@ function tile(m,row,early){const v=row?.[m.k],u=usual(m.k,date);let g='',out=fal
  if(v!=null&&u&&u.hi>u.lo){const w=u.hi-u.lo,a=Math.min(u.lo-w*.6,v),b=Math.max(u.hi+w*.6,v),pc=z=>(z-a)/(b-a)*100;out=!early&&(v<u.lo-w*.02||v>u.hi+w*.02);
   g=`<div class="range"><i style="left:${pc(u.lo)}%;right:${100-pc(u.hi)}%"></i><u style="left:${pc(v)}%"></u></div><div class="to">${esc(m.raw(u.lo))} to ${esc(m.raw(u.hi))}</div>`}
  else g=`<div class="to">${v==null?'':u?'Always about this':'Needs 7 days first'}</div>`;
- return`<div class="row"><span>${m.name}</span>${v==null?'<b class="dim">None</b>':`<b ${out?'class="out"':''}>${esc(m.f(v))}</b>`}<div>${g}</div></div>`}
+ return`<div class="row"><span>${m.name}${m.hint?`<small>${m.hint}</small>`:''}</span>${v==null?'<b class="dim">None</b>':`<b ${out?'class="out"':''}>${esc(m.f(v))}</b>`}<div>${g}</div></div>`}
 
 /* ---- views ---- */
 function box(title,sub,extra=''){const s=document.createElement('section');s.className='panel';s.innerHTML=`<h3>${title}</h3><p class="dim small">${sub}</p><div class="c"></div>${extra}`;return s}
@@ -277,12 +280,19 @@ function fold(){const slot=$('#slot'),mini=$('#mini');if(!slot)return;if(phone()
  const g=$('#fig'),done=q===1;bodyAt=done?[0,0,0,0]:tr?[a.left+a.width/2+(b.left+b.width/2-a.left-a.width/2)*x-a.width*k/2,pin+(b.top-pin)*x,a.width*k,a.height*k]:[a.left,a.top,a.width,a.height];const o=$('#body').getBoundingClientRect();band=[o.top+scrollY,o.bottom+scrollY,1-x];
  if(done&&fold.done)return;fold.done=done;g.style.transform=tr;g.style.visibility=done?'hidden':'';$('#lead').style.opacity=1-Math.min(1,q*5);/* only the numbers the small body passes over step aside */
  parts.forEach(c=>c.style.opacity=1-x*Math.min(1,Math.max(0,(130-c.getBoundingClientRect().top)/60)))}
+/* which set is showing (computer) and which are folded out (phone); kept while the page refreshes itself */
+let setOn=0;const unfolded=new Set(),MAIN={Activity:['steps','steps'],Heart:['resting_hr','resting'],Sleep:['sleep','asleep'],'Body overnight':['spo2','oxygen']};
+const setRows=(g,row,isToday)=>`<div class="rows">${M.filter(m=>m.group===g).map(m=>tile(m,row,isToday&&g==='Activity')).join('')}</div>`;
+function numbers(row,isToday){if(phone())return`<div id="sets">${GROUPS.map((g,i)=>{const [k,w]=MAIN[g],v=row?.[k];return`<details class="set" data-i="${i}"${unfolded.has(i)?' open':''}><summary><b>${g}</b><span>${v==null?'':esc(MK[k].f(v))+` <small>${w}</small>`}</span></summary>${setRows(g,row,isToday)}</details>`}).join('')}</div>`;
+ return`<div class="bar" id="settabs" role="group" aria-label="Numbers for this day">${GROUPS.map((g,i)=>`<button data-i="${i}" aria-pressed="${i===setOn}">${g}</button>`).join('')}</div><div id="sets">${setRows(GROUPS[setOn],row,isToday)}</div>`}
+function bindNumbers(row,isToday){document.querySelectorAll('#sets .set').forEach(d=>d.ontoggle=()=>{const i=+d.dataset.i;if(d.open===unfolded.has(i))return;d.open?unfolded.add(i):unfolded.delete(i);rephoto(60)});
+ document.querySelectorAll('#settabs button').forEach(b=>b.onclick=()=>{setOn=+b.dataset.i;const s=$('#sets');/* keep the tallest height so the page doesn't jump */s.style.minHeight=Math.max(parseFloat(s.style.minHeight)||0,s.offsetHeight)+'px';s.innerHTML=setRows(GROUPS[setOn],row,isToday);document.querySelectorAll('#settabs button').forEach(q=>q.setAttribute('aria-pressed',q===b))})}
 const V={
 day(el){const row=S.days.find(r=>r.date===date),d=detail?.date===date?detail:null,isToday=date===today();
  el.innerHTML=`<div class="bar"><button id="prev" aria-label="Day before">&lt;</button><input type="date" id="pick" aria-label="Day" value="${date}" max="${today()}" min="${S.days[0]?.date||''}"><button id="next" aria-label="Day after" ${isToday?'disabled':''}>&gt;</button>${isToday?'':'<button id="now">Today</button>'}<span class="dim">${d?'':'Loading the close-up…'}</span></div><div id="stage"></div><div id="scope" style="min-height:${innerWidth<600?380:460}px"></div><div class="wide" id="w"></div>`
- +GROUPS.map(g=>`<h2>${g}${isToday&&g==='Activity'?' so far today':''}</h2><div class="rows">${M.filter(m=>m.group===g).map(m=>tile(m,row,isToday&&g==='Activity')).join('')}</div>`).join('')
+ +numbers(row,isToday)
  +'<p class="dim" style="margin-top:28px;max-width:88ch">The grey stretch is where you usually land: your last 28 days, give or take one standard deviation. A number in a white box is outside it. That describes you, not a health target.</p><p class="dim">Body drawing adapted from the <a href="https://github.com/ebi-gene-expression-group/anatomogram" target="_blank" rel="noopener">EMBL-EBI anatomogram</a>, CC BY 4.0. Heart adapted from <a href="https://smart.servier.com" target="_blank" rel="noopener">Servier Medical Art</a>, CC BY 3.0.</p>';
- $('#prev').onclick=()=>go(shift(date,-1));$('#next').onclick=()=>go(shift(date,1));$('#pick').onchange=e=>e.target.value&&go(e.target.value);if($('#now'))$('#now').onclick=()=>go(today());
+ bindNumbers(row,isToday);$('#prev').onclick=()=>go(shift(date,-1));$('#next').onclick=()=>go(shift(date,1));$('#pick').onchange=e=>e.target.value&&go(e.target.value);if($('#now'))$('#now').onclick=()=>go(today());
  stage($('#stage'));if(!d)return;scope($('#scope'),d,row,isToday);
  const w=$('#w'),main=d.sleep.find(s=>s.main);if(!main){const c=box('Last sleep','No main sleep recorded for this day.');w.append(c);return}
  const s0=+new Date(main.start),s1=+new Date(main.end),sl=box('Last sleep',`${time(main.start)} to ${time(main.end)}`);w.append(sl);
