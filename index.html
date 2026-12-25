@@ -76,9 +76,9 @@ nav.stuck{background:#000;box-shadow:0 0 0 100vmax #000;clip-path:inset(0 -100vm
 #behind>*{position:absolute;inset:0;width:100%;height:100%;margin:0}#tube{opacity:0;transition:opacity .35s}#tube.lit{opacity:1}#sheet,#aura{display:none}#grain{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27220%27%20height%3D%27220%27%3E%3Cfilter%20id%3D%27n%27%20x%3D%270%27%20y%3D%270%27%20width%3D%27100%25%27%20height%3D%27100%25%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%270.8%27%20numOctaves%3D%273%27%20seed%3D%274%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%204%200%200%20-1.6%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23n%29%27%2F%3E%3C%2Fsvg%3E");opacity:var(--gn)}
 #tune{position:fixed;right:16px;bottom:16px;z-index:8;background:#000;border:1px solid var(--ink);border-radius:5px;width:336px;max-width:calc(100vw - 32px)}
 #tune summary{padding:4px 11px;list-style:none;display:flex;justify-content:space-between}#tune summary::-webkit-details-marker{display:none}#tune summary:after{content:"+"}#tune[open] summary:after{content:"-"}#tune[open] summary{background:var(--ink);color:#000}
-#tune:not([open]){width:110px}#tune form{padding:11px;display:grid;gap:7px;max-height:calc(100vh - 90px);overflow:auto}
+#tune:not([open]){width:134px}#tune form{padding:11px;display:grid;gap:7px;max-height:calc(100vh - 90px);overflow:auto}
 #tune label{display:grid;grid-template-columns:112px 1fr 58px;gap:8px;align-items:center}#tune output{text-align:right}
-#tune input{height:22px;padding:0;border:0;width:100%;accent-color:var(--mint)}#tune div{display:flex;gap:8px;margin-top:4px}#tune p{color:var(--dim)}
+#tune input{height:22px;padding:0;border:0;width:100%;accent-color:var(--mint)}#tune div{display:flex;gap:8px;margin-top:4px}#tune p{color:var(--dim)}#tune form[hidden]{display:none}#tune .which{margin:0;padding:11px 11px 0}#tune .which button{flex:1}#tune .tick{grid-template-columns:20px 1fr}#tune .tick input{height:18px;width:18px;margin:0}
 @media(prefers-contrast:more){#behind{display:none}}
 @media(max-width:900px){#body{grid-template-columns:minmax(0,1fr) 220px minmax(0,1fr);gap:0 22px}}
 @media(max-width:600px){
@@ -95,7 +95,7 @@ nav button{flex:1 1 auto;padding:0 2px;font-size:var(--xs);border-color:transpar
 .seg button{flex:1;padding:0 4px}button,summary,svg,nav,#body,.row,.gym,.wo{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 .wo{border-top:1px solid var(--line)}.wo:first-of-type{border-top-color:var(--ink)}.wo summary{display:grid;grid-template-columns:1fr auto;gap:0 11px;padding:10px 0;list-style:none;align-items:center}.wo summary::-webkit-details-marker{display:none}.wo small{font-size:var(--xs);line-height:16px}.wo summary>:nth-child(even),.wo dd{text-align:right}
 .wo[open]{border-left:4px solid var(--hot);padding-left:11px}.wo dl{margin:0;padding:2px 0 14px;display:grid;grid-template-columns:1fr auto;gap:4px 11px}.wo dt{color:var(--dim)}.wo dd{margin:0}#more{width:100%;margin-top:14px}
-#tune{right:14px;bottom:70px}#tune form{max-height:calc(100vh - 190px)}
+#tune{right:14px;bottom:70px}#tune[open]{width:auto;left:14px;max-width:none}#tune form{max-height:32vh;gap:3px;padding:8px 11px}#tune .which{padding:8px 11px 0}
 }
 @media(max-width:600px){#behind{position:absolute}#tube{display:none!important}#sheet{display:block;height:auto!important;opacity:0;transition:opacity .35s}#sheet.lit{opacity:1}
 #aura{display:block;position:absolute;z-index:-1;left:-12%;top:-6%;width:124%;height:112%}
@@ -110,10 +110,16 @@ nav button{flex:1 1 0;font-size:var(--s)}nav,nav.stuck{gap:8px;padding:8px 14px 
 .kinds{display:flex;justify-content:space-between;margin-top:14px;border-bottom:1px solid var(--line)}.kinds~.wide>:first-child{border-top:0}#lag{flex:1 1 100%}.kinds button{border:0;border-radius:0;padding:0;background:none!important}.kinds button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -3px var(--ink)}
 .pages{margin-top:36px;border-top:1px solid var(--line)}.pages button{display:flex;justify-content:space-between;align-items:center;width:100%;height:56px;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0}
 .back{display:flex;gap:14px;align-items:center;border:0;padding:0 14px 0 0;margin-top:12px}}
+.loading #ripple{visibility:hidden}
+.loading #fig{animation:breathe var(--breath) var(--air) infinite}@keyframes breathe{0%,100%{opacity:1}50%{opacity:var(--low)}}@keyframes bone{0%,100%{opacity:1}50%{opacity:var(--bonelow)}}
+.loading :is(.part h3,.part>b,.part dt,.part dd,.row>*,.panel>*,#scope,.gym>*,#settabs button,.set summary>*,.wo summary>*,.wo dl>*,#view h2,#view td,#view th,.fine,.none,.pages span,#more){color:#0000!important;background:var(--bone)!important;border-color:#0000!important;box-shadow:none!important;clip-path:inset(1.5px 0 round 4px);animation:bone var(--breath) var(--air) infinite}
+.loading :is(.part h3,.part>b,.part dt,.part dd,.row>*,.panel>*,#scope,.gym>*,#settabs button,.set summary>*,.wo summary>*,.wo dl>*,#view h2,#view td,#view th,.fine,.none,.pages span,#more) *{visibility:hidden!important}
+.loading :is(.part>b,.panel>h3,.panel>p){width:fit-content}.loading .set summary:after{color:#0000}.loading #lead path{stroke:var(--line)}.loading #lead rect{fill:var(--line)}.loading :is(.part,.panel,.set){border-color:var(--line)!important}
+#refresh{min-width:calc(9ch + 25px)}.loading :is(#live *,#mini *){animation:none!important}.loading .flare{opacity:.35}.loading #behind{opacity:0}@media(prefers-reduced-motion:reduce){.loading *{animation:none!important}}
 .fine{color:var(--dim);font-size:var(--xs);line-height:16px;margin-top:28px;max-width:88ch}
 </style><!-- Body drawing adapted from the EMBL-EBI anatomogram, CC BY 4.0, https://github.com/ebi-gene-expression-group/anatomogram . Heart adapted from Servier Medical Art, CC BY 3.0, https://smart.servier.com --></head><body><main>
 <div id="cap" aria-hidden="true"></div><header><h1>Fitbit Air Remix</h1><p id="status"></p><button id="refresh">Check now</button></header>
-<nav id="nav"></nav><div id="notes"></div><div id="view"></div></main><div id="behind" aria-hidden="true"><canvas id="tube"></canvas><canvas id="sheet"></canvas><div id="grain"></div></div><div id="tip" role="status"></div><details id="tune" hidden><summary>Glow</summary><form></form></details>
+<nav id="nav"></nav><div id="notes"></div><div id="view"></div></main><div id="behind" aria-hidden="true"><canvas id="tube"></canvas><canvas id="sheet"></canvas><div id="grain"></div></div><div id="tip" role="status"></div><details id="tune" hidden><summary>Controls</summary><div class="which"><button type="button" id="w0">Glow</button><button type="button" id="w1">Loading</button></div><form></form><form id="move"></form></details>
 <script>
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -374,7 +380,7 @@ function bindRanges(){document.querySelectorAll('[data-n]').forEach(b=>b.onclick
 
 /* ---- where your data comes from: Google, straight into this tab ---- */
 const API='https://health.googleapis.com/v4/users/me',SCOPES=['activity_and_fitness','health_metrics_and_measurements','sleep','irn','settings'].map(s=>`https://www.googleapis.com/auth/googlehealth.${s}.readonly`);
-const HISTORY=90,EVERY=3e5,GAP=250;
+const HISTORY=90,EVERY=11e4,GAP=250;
 // id, name, group, how its time is stored
 const CATALOG=[['steps','Steps','Activity','interval'],['distance','Distance','Activity','interval'],['floors','Floors','Activity','rollup'],['total-calories','Total calories','Activity','rollup'],['active-energy-burned','Active calories','Activity','interval'],['active-minutes','Active minutes','Activity','interval'],['active-zone-minutes','Zone minutes','Activity','interval'],['activity-level','Activity level','Activity','interval'],['sedentary-period','Sitting still','Activity','interval'],['altitude','Altitude gained','Activity','interval'],['exercise','Workouts','Activity','session'],['swim-lengths-data','Swim lengths','Activity','interval'],
 ['heart-rate','Heart rate, every reading','Heart','sample'],['heart-rate-variability','HRV, every 5 min asleep','Heart','sample'],['time-in-heart-rate-zone','Time in heart zones','Heart','interval'],['calories-in-heart-rate-zone','Calories by heart zone','Heart','rollup'],['daily-resting-heart-rate','Resting heart rate','Heart','daily'],['daily-heart-rate-variability','HRV, nightly summary','Heart','daily'],['daily-heart-rate-zones','Your heart zone limits','Heart','daily'],['irregular-rhythm-notification','Irregular rhythm alerts','Heart','alerts'],['daily-vo2-max','VO2 max, daily','Heart','daily'],['vo2-max','VO2 max, readings','Heart','sample'],['run-vo2-max','VO2 max from runs','Heart','sample'],
@@ -510,16 +516,25 @@ let shown='';function draw(){if(phone()&&view==='sleep'){view='trends';group=GRO
  $('#nav').innerHTML=Object.entries(VIEWS).filter(([k])=>!phone()||!inside[k]).map(([k,n])=>`<button data-v="${k}" ${k===view||(phone()&&inside[view]&&k==='trends')?'aria-current="page"':''}>${n}</button>`).join('');
  tabs();
  if(!S?.days.length){$('#view').innerHTML='<p class="dim" style="margin-top:24px">Your numbers will appear here as they arrive.</p>';return}
- const y=scrollY,a=document.activeElement?.id;V[view]($('#view'));tabs();scrollTo(0,y);if(a&&$('#'+a))$('#'+a).focus({preventScroll:true})}
+ const y=scrollY,a=document.activeElement?.id;V[view]($('#view'));tabs();inStep();scrollTo(0,y);if(a&&$('#'+a))$('#'+a).focus({preventScroll:true})}
 const chip=(a,b)=>`<span class="chip ${a}"><span>${a}</span><b>${esc(b)}</b></span>`;
+/* how "Check now" moves: seconds a breath takes, how faint the figure gets, how soft the turn is, how many breaths, and the grey of the blocks */
+const MOTION={breath:1.9,low:.4,soft:.85,count:2,bone:8,bonelow:.5};
+function motion(m){Object.assign(MOTION,m);const s=document.body.style;s.setProperty('--breath',MOTION.breath+'s');s.setProperty('--low',MOTION.low);s.setProperty('--bonelow',MOTION.bonelow);s.setProperty('--air',`cubic-bezier(${MOTION.soft},0,${1-MOTION.soft},1)`);s.setProperty('--bone',`hsl(240 7% ${MOTION.bone}%)`)}
+motion();
+let flashing=null,flashAt=0,looping=false;
+/* the page may be redrawn mid-breath; this puts every piece back on the same clock */
+const inStep=()=>{if(flashing)for(const a of document.getAnimations())if(/^(breathe|bone)$/.test(a.animationName))a.startTime=flashAt};
+function flash(){if(flashing)return;document.body.classList.add('loading');flashAt=document.timeline.currentTime;flashing=setTimeout(()=>{flashing=null;document.body.classList.remove('loading');if(demo&&looping)flash();head()},MOTION.breath*MOTION.count*1000);inStep()}
+function replay(){if(flashing){clearTimeout(flashing);flashing=null;document.body.classList.remove('loading');void document.body.offsetWidth}flash();head()}
 function head(){if(!S)return;const d=S.devices[0],b=[];if(d){if(d.synced)b.push(chip('synced',ago(+new Date(d.synced))));if(d.battery!=null)b.push(chip('battery',d.battery+'%'))}
- if(busy)b.push(chip('loading',(S.left||1)+' to go'));else if(S.checked)b.push(chip('checked',ago(S.checked)));$('#status').innerHTML=b.join('');$('#refresh').disabled=busy}
+ if(S.checked)b.push(chip('checked',ago(S.checked)));$('#status').innerHTML=b.join('');const on=busy||flashing,q=$('#refresh');q.disabled=on;q.textContent=on?'Checking':'Check now'}
 function notes(){let h='';if(S){if(demo)h+='<div class="note">Demo: every number here is made up.<button id="out">Back to sign in</button></div>';
  if(S.signIn)h+='<div class="note hot">Google signs web pages out after an hour. Your numbers are still here, just not updating. <button id="si">Keep going</button></div>';
  if(said)h+=`<div class="note">${esc(said)}</div>`;if(warn)h+=`<div class="note">${warn}</div>`;
  const p=Object.entries({...S.problems,...(view==='day'&&detail?.problems)});if(p.length)h+=`<div class="note"><details><summary>${p.length} ${p.length>1?'things':'thing'} didn't load</summary><ul>${p.map(([k,v])=>`<li><b>${esc(k)}</b>: ${esc(v)}</li>`).join('')}</ul></details></div>`}
  if($('#notes').dataset.h!==h){$('#notes').dataset.h=h;$('#notes').innerHTML=h;if($('#si'))$('#si').onclick=signIn}}
-$('#refresh').onclick=()=>refresh();
+$('#refresh').onclick=()=>{flash();refresh()};
 setInterval(()=>{if(!S)return;if(!demo&&Date.now()>tokenEnds)S.signIn=true;else if(!busy&&!S.signIn&&Date.now()-S.checked>EVERY&&!document.hidden)refresh();head();notes()},15000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S&&!busy&&!S.signIn&&Date.now()-S.checked>EVERY)refresh()});
 /* The glow: a blurred copy of the page, 3px below it. It lives in a shadow root to keep its ids to itself. */
@@ -590,6 +605,15 @@ $('#notes').addEventListener('click',e=>{if(e.target.id!=='out')return;scrollTo(
  $('#gt').onclick=()=>{on=!on;apply()};$('#gr').onclick=()=>{v={...start};on=true;say('');apply();save()};
  $('#gc').onclick=()=>navigator.clipboard.writeText('Glow: '+text()).then(()=>say('Copied. Paste it into the chat.'),()=>say(text()));
  box.hidden=!demo;box.open=innerWidth>1000;apply()}
+/* the loading motion, in the same toolbar */
+{const form=$('#move'),C=[['Breath','breath',.6,5,.1,'s'],['Body fade','low',0,.9,.05,''],['Softness','soft',0,.95,.05,''],['Breaths','count',1,4,1,''],['Block grey','bone',6,40,1,'%'],['Block fade','bonelow',0,1,.05,'']],start={...MOTION};
+ try{const s=JSON.parse(localStorage.getItem('motion1')||'{}'),m={};for(const [,k] of C)if(Number.isFinite(s[k]))m[k]=s[k];motion(m)}catch{}
+ form.innerHTML=C.map(([n,k,a,b,s])=>`<label><span>${n}</span><input type="range" data-m="${k}" min="${a}" max="${b}" step="${s}"><output></output></label>`).join('')+'<label class="tick"><input type="checkbox" id="ml"><span>Keep playing</span></label><div><button type="button" id="mp">Play</button><button type="button" id="mr">Reset</button><button type="button" id="mc">Copy</button></div><p id="ms" role="status" hidden></p>';
+ const show=()=>{for(const [,k,,,,u] of C){const i=$(`[data-m="${k}"]`,form);i.value=MOTION[k];i.nextElementSibling.value=MOTION[k]+u}},say=t=>{$('#ms').hidden=!t;$('#ms').textContent=t},text=()=>C.map(([n,k,,,,u])=>`${n} ${MOTION[k]}${u}`).join(', '),save=()=>{try{localStorage.setItem('motion1',JSON.stringify(MOTION))}catch{}};
+ form.onsubmit=e=>e.preventDefault();form.oninput=e=>{const k=e.target.dataset.m;if(!k)return;motion({[k]:+e.target.value});say('');show();save()};form.onchange=e=>{if(e.target.dataset.m)replay()};
+ $('#ml').onchange=e=>{looping=e.target.checked;if(looping)replay()};$('#mp').onclick=replay;$('#mr').onclick=()=>{motion(start);say('');show();save();replay()};
+ $('#mc').onclick=()=>navigator.clipboard.writeText('Loading: '+text()).then(()=>say('Copied. Paste it into the chat.'),()=>say(text()));
+ const pick=i=>{$('#tune form').hidden=!!i;form.hidden=!i;$('#w0').setAttribute('aria-pressed',!i);$('#w1').setAttribute('aria-pressed',!!i)};$('#w0').onclick=()=>pick(0);$('#w1').onclick=()=>pick(1);pick(1);show()}
 let rz,rw=innerWidth;addEventListener('resize',()=>{if(innerWidth===rw)return;rw=innerWidth;clearTimeout(rz);rz=setTimeout(()=>S&&draw(),200)});
 draw();
 </script></body></html>
