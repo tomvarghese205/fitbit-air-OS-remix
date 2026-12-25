@@ -68,7 +68,7 @@ button[aria-pressed=false]{color:var(--dim);border-color:var(--line)}nav button:
 @media(max-width:560px){#body{gap:0 18px}#body .part b{font-size:22px}}
 nav.stuck{background:#000;box-shadow:0 0 0 100vmax #000;clip-path:inset(0 -100vmax)}option,optgroup{background:#000}
 #behind{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-:root{--sz:.92;--cv:.35;--bu:.25;--gb:4px;--go:.42;--gc:1.6;--gl:1.3;--gh:.6;--gs:24px;--gu:.35;--gn:.5;--red:#ff2e4d;--beat:1s}
+:root{--sz:0.87;--cv:0.16;--bu:0.14;--gb:4.5px;--go:0.19;--gh:0.46;--gs:17px;--gu:0.49;--gn:0.05;--gc:1.6;--gl:0.5;--red:#ff2e4d;--beat:1s}
 #behind>*{position:absolute;inset:0;width:100%;height:100%;margin:0}#tube{opacity:0;transition:opacity .35s}#tube.lit{opacity:1}#grain{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27220%27%20height%3D%27220%27%3E%3Cfilter%20id%3D%27n%27%20x%3D%270%27%20y%3D%270%27%20width%3D%27100%25%27%20height%3D%27100%25%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%270.8%27%20numOctaves%3D%273%27%20seed%3D%274%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%204%200%200%20-1.6%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23n%29%27%2F%3E%3C%2Fsvg%3E");opacity:var(--gn)}
 #tune{position:fixed;right:16px;bottom:16px;z-index:8;background:#000;border:1px solid var(--ink);border-radius:5px;width:336px;max-width:calc(100vw - 32px)}
 #tune summary{padding:4px 11px;list-style:none;display:flex;justify-content:space-between}#tune summary::-webkit-details-marker{display:none}#tune summary:after{content:"+"}#tune[open] summary:after{content:"-"}#tune[open] summary{background:var(--ink);color:#000}
@@ -454,7 +454,7 @@ let shown='';function draw(){const now=(S?view:'')+date+span;if(now!==shown){sho
 const chip=(a,b)=>`<span class="chip"><span>${a}</span><b>${esc(b)}</b></span>`;
 function head(){if(!S)return;const d=S.devices[0],b=[];if(d){if(d.synced)b.push(chip('synced',ago(+new Date(d.synced))));if(d.battery!=null)b.push(chip('battery',d.battery+'%'))}
  if(busy)b.push(chip('loading',(S.left||1)+' to go'));else if(S.checked)b.push(chip('checked',ago(S.checked)));$('#status').innerHTML=b.join('');$('#refresh').disabled=busy}
-function notes(){let h='';if(S){if(demo)h+='<div class="note">Demo: every number here is made up. Reload the page to leave it.</div>';
+function notes(){let h='';if(S){if(demo)h+='<div class="note">Demo: every number here is made up.<button id="out">Back to sign in</button></div>';
  if(S.signIn)h+='<div class="note hot">Google signs web pages out after an hour. Your numbers are still here, just not updating. <button id="si">Keep going</button></div>';
  if(said)h+=`<div class="note">${esc(said)}</div>`;if(warn)h+=`<div class="note">${warn}</div>`;
  const p=Object.entries({...S.problems,...(view==='day'&&detail?.problems)});if(p.length)h+=`<div class="note"><details><summary>${p.length} ${p.length>1?'things':'thing'} didn't load</summary><ul>${p.map(([k,v])=>`<li><b>${esc(k)}</b>: ${esc(v)}</li>`).join('')}</ul></details></div>`}
@@ -465,7 +465,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S&&!busy&
 /* The glow: a blurred copy of the page, 3px below it. It lives in a shadow root to keep its ids to itself. */
 /* The glow. The page is photographed once, small and blurred, whenever its content changes. While you scroll, the graphics chip only bends that photo,
    so nothing is blurred or laid out again. */
-const glow={'--sz':.92,'--cv':.35,'--bu':.25,'--gb':4,'--go':.42,'--gh':.6,'--gs':24,'--gc':1.6,'--gl':1.3,'--gu':.35};
+const glow={'--sz':0.87,'--cv':0.16,'--bu':0.14,'--gb':4.5,'--go':0.19,'--gh':0.46,'--gs':17,'--gu':0.49,'--gc':1.6,'--gl':0.5};
 const tube=$('#tube'),gl=tube.getContext('webgl',{premultipliedAlpha:true,antialias:false});let prog,U={},shots=0,tall=1,asked=false,bodyAt=[0,0,0,0],band=[0,0,1],scrolledAt=0,due=0;
 const FRAG=`precision highp float;uniform sampler2D page,haze,body;uniform vec2 win,bodyPad,px;uniform float scroll,tall,size,curve,bulge,go,gh,col,lum;uniform vec4 at;uniform vec3 band;uniform float smoke;
 float rnd(vec2 v){return fract(sin(dot(v,vec2(12.9898,78.233)))*43758.5453);}
@@ -504,10 +504,12 @@ const rephoto=t=>{clearTimeout(due);due=setTimeout(reflect,t)};
 new MutationObserver(l=>{if(l.some(m=>!m.target.closest?.('.read')))rephoto(80)}).observe($('main'),{childList:true,subtree:true});
 addEventListener('scroll',()=>{scrolledAt=performance.now();if(asked)return;asked=true;requestAnimationFrame(()=>{if(view==='day'&&S)fold();shine()})},{passive:true});
 addEventListener('resize',()=>{if(view==='day'&&S)fold();relight();rephoto(250)});
-const place=()=>$('#nav').classList.toggle('stuck',scrollY>$('header').offsetHeight);addEventListener('scroll',place,{passive:true});place();reflect();
+const place=()=>$('#nav').classList.toggle('stuck',scrollY>$('header').offsetHeight);addEventListener('scroll',place,{passive:true});place();
+/* leaving the demo starts the page afresh, so no made-up number can stay behind */
+$('#notes').addEventListener('click',e=>{if(e.target.id!=='out')return;scrollTo(0,0);history.replaceState(0,'',location.pathname);location.reload()});reflect();
 /* Glow panel: name, CSS variable, lowest, highest, step, unit, starting value */
 {
- const G=[['Size','--sz',.6,1,.01,'',.92],['Curve','--cv',0,1,.01,'',.35],['Bulge','--bu',0,1,.01,'',.25],['Blur','--gb',0,50,.5,'px',4],['Strength','--go',0,1,.01,'',.42],['Haze','--gh',0,1,.01,'',.6],['Haze size','--gs',8,80,1,'px',24],['Smoke','--gu',0,1,.01,'',.35],['Grain','--gn',0,1,.01,'',.5],['Colour','--gc',0,4,.1,'',1.6],['Brightness','--gl',.2,4,.1,'',1.3]];
+ const G=[['Size','--sz',.6,1,.01,'',0.87],['Curve','--cv',0,1,.01,'',0.16],['Bulge','--bu',0,1,.01,'',0.14],['Blur','--gb',0,50,.5,'px',4.5],['Strength','--go',0,1,.01,'',0.19],['Haze','--gh',0,1,.01,'',0.46],['Haze size','--gs',8,80,1,'px',17],['Smoke','--gu',0,1,.01,'',0.49],['Grain','--gn',0,1,.01,'',0.05],['Colour','--gc',0,4,.1,'',1.6],['Brightness','--gl',.2,4,.1,'',0.5]];
  const root=document.documentElement.style,box=$('#tune'),form=$('form',box),start=Object.fromEntries(G.map(g=>[g[1],g[6]]));let v={...start},on=true;
  try{const s=JSON.parse(localStorage.getItem('glow3')||'{}');for(const g of G)if(typeof s[g[1]]==='number')v[g[1]]=s[g[1]]}catch{}
  form.innerHTML=G.map(([n,k,a,b,s])=>`<label><span>${n}</span><input type="range" data-k="${k}" min="${a}" max="${b}" step="${s}"><output></output></label>`).join('')+'<div><button type="button" id="gt">Hide</button><button type="button" id="gr">Reset</button><button type="button" id="gc">Copy</button></div><p id="gs" role="status" hidden></p>';
